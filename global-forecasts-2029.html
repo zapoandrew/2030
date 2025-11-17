@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Forecasts Through 2029: The Next Five Years</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            animation: gradientShift 8s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #cbd5e1;
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+            animation: fadeInUp 1.4s ease-out 0.2s backwards;
+        }
+
+        .key-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+            animation: fadeInUp 1.6s ease-out 0.4s backwards;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            animation: slideIn 0.8s ease-out backwards;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.5s; }
+        .stat-card:nth-child(2) { animation-delay: 0.6s; }
+        .stat-card:nth-child(3) { animation-delay: 0.7s; }
+        .stat-card:nth-child(4) { animation-delay: 0.8s; }
+        .stat-card:nth-child(5) { animation-delay: 0.9s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card:nth-child(2) .stat-number { background: var(--gradient-2); -webkit-background-clip: text; background-clip: text; }
+        .stat-card:nth-child(3) .stat-number { background: var(--gradient-3); -webkit-background-clip: text; background-clip: text; }
+        .stat-card:nth-child(4) .stat-number { background: var(--gradient-4); -webkit-background-clip: text; background-clip: text; }
+        .stat-card:nth-child(5) .stat-number { background: var(--gradient-1); -webkit-background-clip: text; background-clip: text; }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 6rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+            color: #e2e8f0;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+            margin: 3rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3.6rem;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 3px solid var(--dark);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .timeline-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(10px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .timeline-year {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .probability-bar {
+            margin: 1.5rem 0;
+        }
+
+        .probability-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .bar-container {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            transition: width 1.5s ease-out;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .data-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .data-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .data-card:nth-child(2) .card-icon { background: var(--gradient-2); }
+        .data-card:nth-child(3) .card-icon { background: var(--gradient-3); }
+        .data-card:nth-child(4) .card-icon { background: var(--gradient-4); }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #e2e8f0;
+        }
+
+        .card-content {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            padding: 0.2rem 0.6rem;
+            border-radius: 5px;
+            font-weight: 600;
+            color: #c7d2fe;
+        }
+
+        .scenario-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .scenario-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .scenario-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-1);
+        }
+
+        .scenario-card:nth-child(2)::before { background: var(--gradient-2); }
+        .scenario-card:nth-child(3)::before { background: var(--gradient-3); }
+
+        .scenario-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .scenario-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #e2e8f0;
+        }
+
+        .scenario-probability {
+            display: inline-block;
+            background: rgba(102, 126, 234, 0.2);
+            color: #a5b4fc;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .chart-container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .chart-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #e2e8f0;
+        }
+
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .bar-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .bar-label {
+            min-width: 150px;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .bar-visual {
+            flex: 1;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-visual-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 1rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: width 1.5s ease-out;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            margin: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .timeline {
+                padding-left: 2rem;
+            }
+
+            .timeline-item::before {
+                left: -2.6rem;
+            }
+
+            .scenario-cards,
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bar-label {
+                min-width: 100px;
+                font-size: 0.8rem;
+            }
+        }
+
+        .pulse-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: #a5b4fc;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .metric-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .metric-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: scale(1.05);
+        }
+
+        .metric-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-desc {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Global Forecasts Through 2029</h1>
+            <p class="subtitle">What the data tells us about the next five years</p>
+
+            <div class="key-stats">
+                <div class="stat-card">
+                    <div class="stat-number">55%</div>
+                    <div class="stat-label">Ukraine Frozen Conflict Probability</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">30%</div>
+                    <div class="stat-label">AI Work Hour Impact</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">$150-200K</div>
+                    <div class="stat-label">Bitcoin Target Late 2025</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1.2-1.5%</div>
+                    <div class="stat-label">Canada GDP Growth</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">70%</div>
+                    <div class="stat-label">Climate 1.5°C Threshold Probability</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Ukraine Conflict Section -->
+        <section class="section" id="ukraine">
+            <div class="section-header">
+                <h2>🌍 Ukraine: Frozen Conflict Most Likely Outcome</h2>
+                <p style="color: #94a3b8; font-size: 1.1rem;">Russia controls 19% of Ukrainian territory with war trending toward strategic stalemate</p>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Scenario Probabilities Through 2029</div>
+                <div class="bar-chart">
+                    <div class="bar-item">
+                        <div class="bar-label">Frozen Conflict</div>
+                        <div class="bar-visual">
+                            <div class="bar-visual-fill" style="width: 55%;">55%</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">Negotiated Settlement</div>
+                        <div class="bar-visual">
+                            <div class="bar-visual-fill" style="width: 30%;">30%</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">Continued High Intensity</div>
+                        <div class="bar-visual">
+                            <div class="bar-visual-fill" style="width: 20%;">20%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2025 Outlook</div>
+                    <div class="probability-bar">
+                        <div class="probability-label">
+                            <span>War Continues High Intensity</span>
+                            <span><strong>70%</strong></span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                    <p style="color: #cbd5e1; margin-top: 1rem;">Russia makes incremental territorial gains in Donetsk at enormous cost (100-150 casualties per square kilometer). Western support remains stable in Europe despite reduced US commitment. Direct NATO-Russia confrontation remains below 5% probability.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2027 Outlook</div>
+                    <div class="probability-bar">
+                        <div class="probability-label">
+                            <span>Frozen Conflict Scenario</span>
+                            <span><strong>55%</strong></span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 55%;"></div>
+                        </div>
+                    </div>
+                    <p style="color: #cbd5e1; margin-top: 1rem;">Fighting reduced to sporadic artillery exchanges. Russia lacks resources for sustained offensive after depleting Soviet-era stockpiles. Ukraine achieves indigenous long-range strike capability. Russian economic recession probability reaches 10-15%.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2029 Outlook</div>
+                    <div class="probability-bar">
+                        <div class="probability-label">
+                            <span>Korean Armistice-Style Frozen Conflict</span>
+                            <span><strong>50%</strong></span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 50%;"></div>
+                        </div>
+                    </div>
+                    <p style="color: #cbd5e1; margin-top: 1rem;">Most likely outcome resembles Korean armistice—frozen conflict along current lines without formal peace treaty. Ukraine maintains 500,000-person standing military with Western equipment superiority. Russia emerges significantly weakened, requiring 5-10 years to reconstitute conventional military capabilities.</p>
+                </div>
+            </div>
+
+            <div class="metric-grid">
+                <div class="metric-item">
+                    <div class="metric-value">1M</div>
+                    <div class="metric-desc">Russian Total Casualties Approaching</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-value">21%</div>
+                    <div class="metric-desc">Russia Interest Rates</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-value">7.2%</div>
+                    <div class="metric-desc">GDP on Wartime Spending</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-value">62%</div>
+                    <div class="metric-desc">Russians Support Peace Talks</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- China-Taiwan Section -->
+        <section class="section" id="taiwan">
+            <div class="section-header">
+                <h2>🇨🇳 China-Taiwan: Invasion Unlikely, Gray-Zone Pressure Intensifies</h2>
+                <p style="color: #94a3b8; font-size: 1.1rem;">2027 represents critical decision year as PLA achieves full capability</p>
+            </div>
+
+            <div class="data-grid">
+                <div class="data-card">
+                    <div class="card-icon">📊</div>
+                    <div class="card-title">Short-Term Risk (2025-2026)</div>
+                    <div class="card-content">
+                        <span class="highlight">15-25% probability</span> of invasion. Massive operational challenges, nuclear escalation risks with US, and economic devastation from sanctions argue against military adventurism.
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="card-icon">⚠️</div>
+                    <div class="card-title">Davidson Window (2027)</div>
+                    <div class="card-content">
+                        Elevated risk at <span class="highlight">25-35% probability</span> as PLA achieves technical capability. China's property crisis and demographic constraints provide counterweight.
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="card-icon">🚢</div>
+                    <div class="card-title">Blockade Scenario</div>
+                    <div class="card-content">
+                        Highest probability alternative to invasion. Allows China to pressure Taiwan economically while staying below direct military confrontation threshold.
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="card-icon">📈</div>
+                    <div class="card-title">Gray-Zone Activities</div>
+                    <div class="card-content">
+                        <span class="highlight">3,070 ADIZ incursions in 2024</span> (up from 953 in 2021). Coast guard harassment and exercises simulating blockades intensify.
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">US-China Technology Decoupling Timeline</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <p><span class="tag">Trade</span><span class="tag">AI</span><span class="tag">Semiconductors</span></p>
+                        <p style="color: #cbd5e1;">China faces <span class="highlight">55% total US tariffs</span> combining Section 301, fentanyl-related, and reciprocal measures. DeepSeek AI breakthrough demonstrates domestic innovation capability despite export controls.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2027</div>
+                        <p><span class="tag">Semiconductors</span><span class="tag">Quantum</span></p>
+                        <p style="color: #cbd5e1;">Taiwan's defense budget reaches <span class="highlight">$19 billion annually</span>. Extended conscription implemented. Cumulative probability of major crisis reaches 30-35% for 2027-2028 window.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2029</div>
+                        <p><span class="tag">Complete Decoupling</span></p>
+                        <p style="color: #cbd5e1;"><span class="highlight">90% probability</span> of separate US and China-centered technology spheres. China self-sufficient in most semiconductor nodes except cutting-edge sub-3nm. Trade volumes stabilize 30-40% below 2018 levels.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Employment Section -->
+        <section class="section" id="ai">
+            <div class="section-header">
+                <h2>🤖 AI Transforms Employment: 78M Net Jobs Created, 92M Displaced</h2>
+                <p style="color: #94a3b8; font-size: 1.1rem;">39% of job skills fundamentally different from 2015 baseline by 2030</p>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Job Market Impact by Sector</div>
+                <div class="bar-chart">
+                    <div class="bar-item">
+                        <div class="bar-label">Customer Service</div>
+                        <div class="bar-visual">
+                            <div class="bar-visual-fill" style="width: 80%; background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);">80% automation</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">Data Entry</div>
+                        <div class="bar-visual">
+                            <div class="bar-visual-fill" style="width: 95%; background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);">95% automation</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">Cashiers</div>
+                        <div class="bar-visual">
+                            <div class="bar-visual-fill" style="width: 65%; background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);">65% displacement</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">Marketing (Content)</div>
+                        <div class="bar-visual">
+                            <div class="bar-visual-fill" style="width: 50%; background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);">50% decline</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">Office Support</div>
+                        <div class="bar-visual">
+                            <div class="bar-visual-fill" style="width: 70%; background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);">3.7M jobs at risk</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-grid">
+                <div class="data-card">
+                    <div class="card-icon">💼</div>
+                    <div class="card-title">Current State (2025)</div>
+                    <div class="card-content">
+                        <span class="highlight">88% of organizations</span> use AI in at least one business function, though only 33% achieved enterprise-wide scaling. Only 2.5% of US employment faces immediate displacement risk.
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="card-icon">📊</div>
+                    <div class="card-title">Work Hour Automation</div>
+                    <div class="card-content">
+                        Up to <span class="highlight">30% of work hours</span> automatable by 2029. Actual automation reaches only 18-22% due to implementation lags, regulatory barriers, and economic factors.
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="card-icon">🎓</div>
+                    <div class="card-title">Skills Transformation</div>
+                    <div class="card-content">
+                        <span class="highlight">39% of job skills</span> fundamentally different from 2015. Technical skills half-life compressed to 2-3 years in technology sectors. 59% of global workforce engaged in reskilling by 2029.
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="card-icon">💰</div>
+                    <div class="card-title">AI Skills Premium</div>
+                    <div class="card-content">
+                        Machine learning engineers earn median <span class="highlight">$160,056 salaries</span> with 28% wage premium for AI skills. Senior AI roles command $225,000+ by 2029.
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-grid">
+                <div class="metric-item">
+                    <div class="metric-value">78M</div>
+                    <div class="metric-desc">Net New Jobs Created Globally by 2030</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-value">92M</div>
+                    <div class="metric-desc">Jobs Displaced Globally by 2030</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-value">170M</div>
+                    <div class="metric-desc">Total Job Transitions Required</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-value">77,999</div>
+                    <div class="metric-desc">Tech Layoffs H1 2025 (AI-attributed)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cryptocurrency Section -->
+        <section class="section" id="crypto">
+            <div class="section-header">
+                <h2>₿ Cryptocurrency: Institutional Maturity Arrives</h2>
+                <p style="color: #94a3b8; font-size: 1.1rem;">$175B+ in Bitcoin ETF assets marks qualitative shift from retail speculation</p>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Bitcoin Price Projections 2025 Peak</div>
+                <div class="bar-chart">
+                    <div class="bar-item">
+                        <div class="bar-label">Standard Chartered</div>
+                        <div class="bar-visual">
+                            <div class="bar-visual-fill" style="width: 80%; background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);">$200K</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">JPMorgan</div>
+                        <div class="bar-visual">
+                            <div class="bar-visual-fill" style="width: 66%; background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);">$165-170K</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">Pantera</div>
+                        <div class="bar-visual">
+                            <div class="bar-visual-fill" style="width: 59%; background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);">$148K</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">Bitfinex</div>
+                        <div class="bar-visual">
+                            <div class="bar-visual-fill" style="width: 70%; background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);">$140-200K</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">Consensus Range</div>
+                        <div class="bar-visual">
+                            <div class="bar-visual-fill" style="width: 70%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);">$150-200K</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2025: Peak Cycle Year</div>
+                    <div class="probability-bar">
+                        <div class="probability-label">
+                            <span>Consensus: Bitcoin $140-210K at Year-End Peak</span>
+                            <span><strong>65-70%</strong></span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 67%;"></div>
+                        </div>
+                    </div>
+                    <div class="metric-grid" style="margin-top: 1.5rem;">
+                        <div class="metric-item">
+                            <div class="metric-value">518-549</div>
+                            <div class="metric-desc">Days Post-Halving to Peak (Sept-Oct 2025)</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">$5.5-6K</div>
+                            <div class="metric-desc">Ethereum Target</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">$150-200B</div>
+                            <div class="metric-desc">DeFi TVL Target</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">$350-400B</div>
+                            <div class="metric-desc">Stablecoin Supply</div>
+                        </div>
+                    </div>
+                    <p style="color: #cbd5e1; margin-top: 1rem;">April 2024 halving historically correlates with price peaks 518-549 days later. Q4 2025 likely brings 20-30% correction from peaks as historical cycle dynamics assert themselves.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2027: Bear Market & Recovery</div>
+                    <div class="probability-bar">
+                        <div class="probability-label">
+                            <span>2026 Bear Market (30-50% corrections)</span>
+                            <span><strong>55%</strong></span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 55%;"></div>
+                        </div>
+                    </div>
+                    <p style="color: #cbd5e1; margin-top: 1rem;">Bitcoin range: <span class="highlight">$80K-180K</span> depending on bear severity. Institutional capital presence suggests shallower drawdown than 2022's 77% decline. ETF AUM reaches $300-500 billion. <span class="highlight">20-30% of pension funds</span> add crypto exposure.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2029: Mainstream Integration</div>
+                    <p style="color: #cbd5e1;">Bitcoin: <span class="highlight">$200-300K+</span> | Ethereum: <span class="highlight">$16K-48K</span> | Market Cap: <span class="highlight">$5-8 trillion</span></p>
+                    <div class="metric-grid" style="margin-top: 1.5rem;">
+                        <div class="metric-item">
+                            <div class="metric-value">25-30%</div>
+                            <div class="metric-desc">S&P 500 with Bitcoin Holdings</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">$500B-1T</div>
+                            <div class="metric-desc">ETF Assets</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">$1-3T</div>
+                            <div class="metric-desc">Stablecoin Supply</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">$500-700B</div>
+                            <div class="metric-desc">DeFi TVL</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-grid">
+                <div class="data-card">
+                    <div class="card-icon">🏦</div>
+                    <div class="card-title">Regulatory Clarity</div>
+                    <div class="card-content">
+                        US GENIUS Act & CLARITY Act establish stablecoin frameworks. EU's MiCA fully effective Dec 2024. <span class="highlight">80-85% likelihood</span> Singapore, UAE, UK implement comprehensive frameworks by 2027.
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="card-icon">💵</div>
+                    <div class="card-title">Stablecoin Dominance</div>
+                    <div class="card-content">
+                        <span class="highlight">$300B+ total supply</span> with $46 trillion annual transaction volume. Issuers hold $150B in US Treasuries—17th largest holder globally, ahead of Germany.
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="card-icon">🔗</div>
+                    <div class="card-title">DeFi Maturation</div>
+                    <div class="card-content">
+                        $129-172B TVL (137% YoY increase) with 20.7M unique users (300% growth). Real yield protocols emphasizing fee-based revenue dominate. Sustainable yields compress to 3-8% range by 2027.
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="card-icon">👥</div>
+                    <div class="card-title">Crypto Marketing Employment</div>
+                    <div class="card-content">
+                        Peaks at 150-200K professionals globally in 2025, declines 30-40% during 2026 bear to 120-140K, then grows to <span class="highlight">300-400K by 2029</span> earning average $85-95K.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Canada Economy Section -->
+        <section class="section" id="canada">
+            <div class="section-header">
+                <h2>🍁 Canada: Economic Headwinds But Avoids Deep Recession</h2>
+                <p style="color: #94a3b8; font-size: 1.1rem;">GDP per capita declining 8 of past 9 quarters, masked by immigration-driven population growth</p>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Key Economic Indicators</div>
+                <div class="metric-grid">
+                    <div class="metric-item">
+                        <div class="metric-value">1.2-1.5%</div>
+                        <div class="metric-desc">2025 GDP Growth</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value">7.1-7.7%</div>
+                        <div class="metric-desc">Unemployment Peak 2025</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value">2.25%</div>
+                        <div class="metric-desc">Bank of Canada Policy Rate</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value">25%</div>
+                        <div class="metric-desc">US Tariffs on Canadian Goods</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value">-0.2%</div>
+                        <div class="metric-desc">Population Decline 2025-2026</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value">380K</div>
+                        <div class="metric-desc">Immigration Target 2026-2028</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2025: Slowdown or Technical Recession</div>
+                    <div class="probability-bar">
+                        <div class="probability-label">
+                            <span>Technical Recession (2 Negative Quarters)</span>
+                            <span><strong>40%</strong></span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 40%;"></div>
+                        </div>
+                    </div>
+                    <p style="color: #cbd5e1; margin-top: 1rem;">TD Economics projects Q2 -1.0% and Q3 -0.2%. Conference Board recorded Q2 actual contraction of -1.6%. However, real wages rise <span class="highlight">5% above pre-pandemic levels</span> providing household spending support. Housing market shows regional bifurcation—Toronto flat to -2%, Vancouver stabilizes at $1.22-1.25M, Calgary and Montreal outperform with record starts.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2027: Recovery Establishes</div>
+                    <p style="color: #cbd5e1;">GDP growth: <span class="highlight">1.8-2.2%</span> | Unemployment: <span class="highlight">6.0-6.4%</span></p>
+                    <p style="color: #cbd5e1; margin-top: 1rem;">Trade tensions resolve (60% probability of significant de-escalation). Interest rate cuts stimulate business investment. Housing stabilizes with 2-3% annual appreciation. Toronto reaches $1.15-1.18M, Vancouver approaches $1.30-1.36M. Immigration stabilizes at 380K annually with population growth returning to +0.8%.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2029: Near-Potential Growth</div>
+                    <p style="color: #cbd5e1;">GDP growth: <span class="highlight">1.8-2.2%</span> | Unemployment: <span class="highlight">5.7%</span> (near natural rate)</p>
+                    <div class="metric-grid" style="margin-top: 1.5rem;">
+                        <div class="metric-item">
+                            <div class="metric-value">$1.20-1.25M</div>
+                            <div class="metric-desc">Toronto Average Home Price</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">$1.36-1.40M</div>
+                            <div class="metric-desc">Vancouver Average Home Price</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">1.6-1.7M</div>
+                            <div class="metric-desc">Tech Sector Workers</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">3-4%</div>
+                            <div class="metric-desc">National Rental Vacancy Rate</div>
+                        </div>
+                    </div>
+                    <p style="color: #cbd5e1; margin-top: 1rem;">Critical question: whether productivity improvements materialize from AI adoption or structural competitiveness issues persist. Tech sector establishes Toronto, Montreal, Vancouver as tier-two global hubs, though US compensation gaps persist at 30-40% lower for equivalent roles.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Climate & Convergence Section -->
+        <section class="section" id="climate">
+            <div class="section-header">
+                <h2>🌡️ Converging Crises: Climate, Debt, Demographics</h2>
+                <p style="color: #94a3b8; font-size: 1.1rem;">Multiple megatrends interact and amplify effects across all domains</p>
+            </div>
+
+            <div class="data-grid">
+                <div class="data-card">
+                    <div class="card-icon">🌍</div>
+                    <div class="card-title">Climate Threshold</div>
+                    <div class="card-content">
+                        <span class="highlight">70% probability</span> that 2025-2029 average temperature exceeds 1.5°C above pre-industrial levels. 86% probability at least one year breaks threshold. Arctic warming 3.5x global average.
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="card-icon">💰</div>
+                    <div class="card-title">Sovereign Debt Crisis</div>
+                    <div class="card-content">
+                        OECD debt-to-GDP at <span class="highlight">85% in 2025</span>. Interest payments consume 3.3% of GDP—exceeding defense spending. 45% of OECD debt maturing by 2027 creates massive refinancing risk. Crisis probability: 15-20% by 2027.
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="card-icon">👴</div>
+                    <div class="card-title">Demographic Transition</div>
+                    <div class="card-content">
+                        <span class="highlight">1.4 billion people 60+</span> by 2030 (heading to 2.1B by 2050). Dependency ratio declines from 2.8:1 working age to elderly to 2.2:1 by 2055. Caregiver ratio plummets from 6:1 to 3:1 by 2040.
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="card-icon">⚡</div>
+                    <div class="card-title">Energy Transition</div>
+                    <div class="card-content">
+                        Clean energy investment: <span class="highlight">$2.2 trillion in 2025</span> vs $1.1T for fossil fuels. Renewables will meet ALL additional global energy demand from 2030s onward. Electricity generation share rises to 50%+ by 2035.
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Climate Impact Timeline</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <p style="color: #cbd5e1;">Extreme weather losses exceed <span class="highlight">$200 billion globally</span>. Clean energy investment maintains $2+ trillion pace. Renewables reach cost parity in 95%+ of markets.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2027</div>
+                        <p style="color: #cbd5e1;">Cumulative warming likely breaks 1.5°C threshold for individual years (86% probability). Economic costs reach <span class="highlight">$300-400 billion annually</span>. EVs approach 40-50% of new car sales globally.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2029</div>
+                        <p style="color: #cbd5e1;">Renewables generate <span class="highlight">50-55% of global electricity</span>. Climate migration accelerates with tens of millions displaced. Adaptation costs mount into hundreds of billions annually. Negative emissions technologies remain pilot-scale, insufficient for meaningful atmospheric impact.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scenarios Section -->
+        <section class="section" id="scenarios">
+            <div class="section-header">
+                <h2>🔮 Multiple Plausible Futures: 2029 Scenarios</h2>
+                <p style="color: #94a3b8; font-size: 1.1rem;">No single forecast captures the range of outcomes—scenario planning essential</p>
+            </div>
+
+            <div class="scenario-cards">
+                <div class="scenario-card">
+                    <div class="scenario-title">Optimistic Scenario</div>
+                    <div class="scenario-probability">25-30% Probability</div>
+                    <div class="card-content">
+                        <p style="margin-bottom: 1rem; color: #cbd5e1;">Trade tensions resolve by 2026, AI delivers productivity surge enabling 2.5-3% growth, cryptocurrency achieves mainstream integration, breakthrough technologies hit commercial viability earlier than expected.</p>
+                        <p><span class="tag">Ukraine Settlement</span><span class="tag">Taiwan Status Quo</span><span class="tag">US-China Managed Competition</span></p>
+                        <p style="margin-top: 1rem; color: #cbd5e1;"><strong>Result:</strong> Living standards rise, debt becomes manageable through growth, technology offsets demographic decline.</p>
+                    </div>
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-title">Base Case Scenario</div>
+                    <div class="scenario-probability">45-50% Probability</div>
+                    <div class="card-content">
+                        <p style="margin-bottom: 1rem; color: #cbd5e1;">Muddle-through with elevated volatility. Ukraine freezes, Taiwan faces pressure but no invasion, US-China partial decoupling continues. Global economy grows 2-2.5% with periodic slowdowns.</p>
+                        <p><span class="tag">Frozen Conflicts</span><span class="tag">Moderate Growth</span><span class="tag">Gradual Adaptation</span></p>
+                        <p style="margin-top: 1rem; color: #cbd5e1;"><strong>Result:</strong> Modest improvement or stagnation depending on positioning. Winners and losers clearly delineated by skills, location, assets.</p>
+                    </div>
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-title">Pessimistic Scenario</div>
+                    <div class="scenario-probability">20-25% Probability</div>
+                    <div class="card-content">
+                        <p style="margin-bottom: 1rem; color: #cbd5e1;">Multiple crises compound. Major conflict triggers economic shock, global recession with 30-40% equity decline, sovereign debt crisis, crypto regulatory crackdown, AI accelerates unemployment without offsetting creation.</p>
+                        <p><span class="tag">Ukraine Escalation</span><span class="tag">Taiwan Crisis</span><span class="tag">Debt Restructuring</span></p>
+                        <p style="margin-top: 1rem; color: #cbd5e1;"><strong>Result:</strong> Living standards decline for bottom 50-70%. Political instability increases, nationalist movements gain ground, international cooperation deteriorates.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2 style="margin-bottom: 1rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">The Next Five Years: A Pivotal Transition</h2>
+            <p style="color: #cbd5e1; font-size: 1.2rem; max-width: 800px; margin: 0 auto 2rem;">The 2025-2029 period represents neither inevitable disaster nor guaranteed prosperity, but rather a pivotal transition where positioning today largely determines outcomes tomorrow.</p>
+            <a href="https://claude.ai/public/artifacts/2017fbc3-36f6-498c-9548-697d22999ac7" class="cta-button" target="_blank">View Full Interactive Report</a>
+            <div style="margin-top: 2rem; color: #94a3b8; font-size: 0.9rem;">
+                <p><span class="pulse-dot"></span> Based on analysis from major think tanks, financial institutions, and research organizations</p>
+                <p style="margin-top: 0.5rem;">Updated: November 2025</p>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>Forecast compilation synthesizing analysis from CSIS, Goldman Sachs, McKinsey, World Economic Forum, IEA, WMO, IMF, and major financial institutions.</p>
+        <p style="margin-top: 1rem;">Data represents probability-weighted scenarios and consensus projections. Individual outcomes will vary significantly based on circumstances, positioning, and adaptation strategies.</p>
+    </footer>
+
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Animate progress bars on scroll
+        const barObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const fills = entry.target.querySelectorAll('.bar-fill, .bar-visual-fill');
+                    fills.forEach(fill => {
+                        const width = fill.style.width;
+                        fill.style.width = '0%';
+                        setTimeout(() => {
+                            fill.style.width = width;
+                        }, 100);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.probability-bar, .bar-chart').forEach(bar => {
+            barObserver.observe(bar);
+        });
+
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
